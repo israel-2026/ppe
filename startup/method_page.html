@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיטת מחקר מבוססת AI ומאגרי רשתות חברתיות — טיוטה לדיון</title>
+<style>
+  :root { --ink:#1d2430; --soft:#566072; --line:#d9dde4; --accent:#1f5f7a; --tint:#f1f6f8; --paper:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#eceff2; color:var(--ink);
+         font-family:"Segoe UI","Noto Sans Hebrew",Arial,sans-serif; font-size:16px; line-height:1.6; }
+  main { max-width:820px; margin:32px auto; padding:44px 52px; background:var(--paper); border-top:5px solid var(--accent); }
+  .status { color:var(--accent); font-weight:600; font-size:14px; }
+  h1 { font-size:29px; line-height:1.25; margin:4px 0 6px; }
+  .byline { color:var(--soft); font-size:15px; margin:0 0 22px; }
+  .todo { background:#fff1b8; padding:0 4px; }
+  h2 { font-size:19px; color:var(--accent); margin:26px 0 6px; }
+  p { margin:0 0 10px; }
+  .lead { font-size:17.5px; }
+  .stages { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:12px 0 10px; padding:0; list-style:none; }
+  .stages li { background:var(--tint); border-top:3px solid var(--accent); padding:12px 14px; font-size:15px; line-height:1.5; }
+  .stages b { display:block; font-size:16px; }
+  .stages span { display:block; color:var(--soft); margin-top:6px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .cols h3 { font-size:16px; margin:4px 0; }
+  ul { margin:0 0 10px; padding-inline-start:20px; }
+  li { margin-bottom:4px; }
+  .ask { border:1px solid var(--line); border-inline-start:4px solid var(--accent); padding:12px 18px; margin-top:22px; }
+  .ask p:last-child, .ask ol:last-child { margin-bottom:0; }
+  ol { margin:0; padding-inline-start:22px; }
+  details { border:1px solid var(--line); border-inline-start:4px solid var(--accent); padding:10px 18px; margin:14px 0; font-size:15px; }
+  summary { cursor:pointer; font-weight:600; color:var(--accent); font-size:16px; }
+  details[open] summary { margin-bottom:10px; }
+  .scroll { overflow-x:auto; margin:0 0 12px; }
+  table { border-collapse:collapse; width:100%; min-width:520px; font-size:14.5px; line-height:1.45; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:start; vertical-align:top; }
+  thead th { background:var(--tint); }
+  tbody th { white-space:nowrap; }
+  footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
+  figure { margin:18px 0; }
+  figcaption { color:var(--soft); font-size:14.5px; }
+  .model { display:block; width:100%; min-width:600px; height:auto; }
+  .model text { text-anchor:middle; fill:var(--ink); font-family:inherit; }
+  .model .t { font-size:15px; fill:var(--soft); }
+  .model .b { font-size:15.5px; font-weight:600; }
+  .model .gt { font-size:14px; fill:#b5532a; }
+  .model .ag { font-size:15px; font-weight:600; fill:#fff; }
+  .model .x { font-size:36px; font-weight:600; fill:var(--soft); }
+  .model .lb { fill:var(--paper); }
+  .model path, .model ellipse { vector-effect:non-scaling-stroke; }
+  .model .ring { fill:none; stroke:#c3cbd5; stroke-width:1.3; }
+  .model .bg { fill:var(--paper); }
+  .model .face { fill:var(--c); opacity:.42; }
+  .model .top { opacity:.2; }
+  .model .edge { fill:none; stroke:#8792a2; stroke-width:1.2; }
+  .model .ax { fill:none; stroke:var(--c); stroke-width:2.2; }
+  .model .way { stroke-width:1.8; stroke-dasharray:6 4; }
+  .model .ghost { fill:none; stroke:var(--soft); stroke-width:1.8; stroke-dasharray:5 5; }
+  .model .gap { fill:none; stroke:#b5532a; stroke-width:2; stroke-dasharray:3 5; }
+  .model .quiet { fill:url(#hatch); }
+  .model .dot { fill:#c9702b; }
+  .model .ppl { fill:var(--ink); }
+  .rights { margin:10px 0 0; color:var(--ink); }
+  @media (max-width:680px) {
+    main { margin:0; padding:26px 20px; }
+    .stages, .cols { grid-template-columns:1fr; gap:12px; }
+    h1 { font-size:25px; }
+  }
+  @media print {
+    body { background:#fff; font-size:11pt; line-height:1.45; }
+    main { margin:0; padding:0; max-width:none; border-top:0; }
+    .stages li, .ask { break-inside:avoid; }
+    h2 { break-after:avoid; }
+    @page { size:A4; margin:16mm; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="status">טיוטה לדיון · גרסה 0.1 · 25 בנובמבר 2026</div>
+  <h1>שיטת מחקר מבוססת AI ומאגרי מידע מרשתות חברתיות</h1>
+  <p class="byline">הוגה השיטה ומפתחה: <b class="todo">Amnon Sussman</b> · <bdi dir="ltr">PCS™ LAB</bdi></p>
+
+  <p class="lead">מה חושב הציבור היהודי הבוגר בישראל על השאלה "מיהו יהודי"? זו השאלה הראשונה שעליה אני מנסה שיטה שאני מפתח. היא מיועדת לשאלות על תפיסות ועמדות של ציבור, שיש עליהן שיח רחב.</p>
+
+  <h2>נקודת המוצא: X</h2>
+  <p>אני מניח שקיימת תשובה שלמה, ואני קורא לה X. אפשר לחשוב עליה כעל קובייה: כל הדעות, אצל כל האנשים. היא כוללת גם "לא חשבתי על זה", "זה לא רלוונטי לי" ו"השאלה עצמה פסולה". אין דרך טכנית להגיע אליה. אפשר רק להביט בה, כל פעם מצד אחר, ולרשום מה כל מבט הוסיף.</p>
+
+  <h2>שלושה מבטים, בסדר קבוע</h2>
+  <ol class="stages">
+    <li><b>א. הידע המאומן</b>כמה בינות, כל אחת לבדה, עונות בלי אינטרנט ובלי המאגר. סיבוב ראשוני של הקובייה: להכיר את צורתה. <strong>בשלב זה קובעים את הצירים:</strong> על מה הדעות נחלקות. השלבים הבאים רשאים לתקן אותם.
+      <span>לא נותן: הוכחה שדעה כלשהי אכן קיימת.</span></li>
+    <li><b>ב. האינטרנט</b>בינות בשיחות חדשות, שלא ראו את תוצאות שלב א׳, מחפשות ראיות גלויות: מחקרים, סקרים, מסמכים ודיון ציבורי.
+      <span>לא נותן: את מי שאיש לא תיעד.</span></li>
+    <li><b>ג. מאגר הרשת</b>תגובות של אנשים. במיוחד אמירות אגב, שבהן אדם מגלה את דעתו בלי שאיש שאל אותו.
+      <span>לא נותן: מדגם של הציבור.</span></li>
+  </ol>
+  <p>הסדר מתקרב בהדרגה לאנשים עצמם: ממה שנאגר על הציבור, דרך מה שתועד עליו, אל מה שהוא אומר. השלבים נשמרים בנפרד, ולכן אפשר לראות מה בא מהיכן. בקצרה: <b>שלב א׳ נותן את המרחב, שלב ב׳ מניח בו ראיות, ושלב ג׳ מביא אליו אנשים.</b></p>
+
+  <figure>
+    <div class="scroll">
+    <svg class="model" viewBox="0 0 800 640" role="img" aria-labelledby="mt md">
+      <title id="mt">מודל ההתקרבות מארבעה כיוונים</title>
+      <desc id="md">במרכז קובייה מקווקוות המסומנת X. ארבע בינות, א, ב, ג וד, ניצבות בארבע הפינות. כל אחת מתקדמת לבדה אל המרכז דרך שלוש טבעות: שלב א, צירים; שלב ב, ראיות; שלב ג, אנשים. בכל טבעת הקובייה נראית לה גדולה יותר ומזווית שלה. לפני המרכז נשאר פער.</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#dfe3e8"/><path d="M0 0V6" stroke="#8b94a3" stroke-width="2"/></pattern>
+        <symbol id="person" viewBox="-8 -15 16 22" overflow="visible"><circle cy="-9" r="4.5"/><path d="M-7 6a7 9 0 0 1 14 0z"/></symbol>
+      </defs>
+      <ellipse class="ring ra" cx="400" cy="320" rx="370" ry="285"/>
+      <ellipse class="ring rb" cx="400" cy="320" rx="280" ry="212"/>
+      <ellipse class="ring rc" cx="400" cy="320" rx="188" ry="142"/>
+      <ellipse class="gap" cx="400" cy="320" rx="88" ry="70"/>
+      <path class="way" style="stroke:#1f5f7a" d="M745 52L470.0 266.0" marker-end="url(#ah)"/>
+      <g transform="translate(661.6 118.5) scale(0.420 0.420) translate(-50 -50)" style="--c:#1f5f7a"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <g transform="translate(598.0 170.1) scale(0.500 0.500) translate(-50 -50)" style="--c:#1f5f7a"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <circle class="dot" cx="584.0" cy="170.1" r="3"/>
+      <circle class="dot" cx="597.0" cy="166.1" r="3"/>
+      <circle class="dot" cx="599.0" cy="184.1" r="3"/>
+      <circle class="dot" cx="587.0" cy="187.1" r="3"/>
+      <circle class="dot" cx="599.0" cy="152.1" r="3"/>
+      <g transform="translate(532.9 219.6) scale(0.580 0.580) translate(-50 -50)" style="--c:#1f5f7a"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <use class="ppl" href="#person" x="507.3" y="208.3" width="13" height="18"/>
+      <use class="ppl" href="#person" x="526.4" y="208.3" width="13" height="18"/>
+      <use class="ppl" href="#person" x="528.8" y="228.0" width="13" height="18"/>
+      <rect x="699" y="34" width="92" height="36" rx="18" fill="#1f5f7a"/><text class="ag" x="745" y="58">בינה א׳</text>
+      <path class="way" style="stroke:#7a3b6b" d="M55 52L330.0 266.0" marker-end="url(#ah)"/>
+      <g transform="translate(138.4 118.5) scale(-0.420 0.420) translate(-50 -50)" style="--c:#7a3b6b"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <g transform="translate(202.0 170.1) scale(-0.500 0.500) translate(-50 -50)" style="--c:#7a3b6b"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <circle class="dot" cx="216.0" cy="170.1" r="3"/>
+      <circle class="dot" cx="203.0" cy="166.1" r="3"/>
+      <circle class="dot" cx="201.0" cy="184.1" r="3"/>
+      <circle class="dot" cx="213.0" cy="187.1" r="3"/>
+      <circle class="dot" cx="201.0" cy="152.1" r="3"/>
+      <g transform="translate(267.1 219.6) scale(-0.580 0.580) translate(-50 -50)" style="--c:#7a3b6b"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <use class="ppl" href="#person" x="279.7" y="208.3" width="13" height="18"/>
+      <use class="ppl" href="#person" x="260.6" y="208.3" width="13" height="18"/>
+      <use class="ppl" href="#person" x="258.2" y="228.0" width="13" height="18"/>
+      <rect x="9" y="34" width="92" height="36" rx="18" fill="#7a3b6b"/><text class="ag" x="55" y="58">בינה ב׳</text>
+      <path class="way" style="stroke:#5d6b1f" d="M745 588L470.0 374.0" marker-end="url(#ah)"/>
+      <g transform="translate(661.6 521.5) scale(0.420 -0.420) translate(-50 -50)" style="--c:#5d6b1f"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <g transform="translate(598.0 469.9) scale(0.500 -0.500) translate(-50 -50)" style="--c:#5d6b1f"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <circle class="dot" cx="584.0" cy="469.9" r="3"/>
+      <circle class="dot" cx="597.0" cy="473.9" r="3"/>
+      <circle class="dot" cx="599.0" cy="455.9" r="3"/>
+      <circle class="dot" cx="587.0" cy="452.9" r="3"/>
+      <circle class="dot" cx="599.0" cy="487.9" r="3"/>
+      <g transform="translate(532.9 420.4) scale(0.580 -0.580) translate(-50 -50)" style="--c:#5d6b1f"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <use class="ppl" href="#person" x="507.3" y="413.7" width="13" height="18"/>
+      <use class="ppl" href="#person" x="526.4" y="413.7" width="13" height="18"/>
+      <use class="ppl" href="#person" x="528.8" y="394.0" width="13" height="18"/>
+      <rect x="699" y="570" width="92" height="36" rx="18" fill="#5d6b1f"/><text class="ag" x="745" y="594">בינה ג׳</text>
+      <path class="way" style="stroke:#a2531f" d="M55 588L330.0 374.0" marker-end="url(#ah)"/>
+      <g transform="translate(138.4 521.5) scale(-0.420 -0.420) translate(-50 -50)" style="--c:#a2531f"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <g transform="translate(202.0 469.9) scale(-0.500 -0.500) translate(-50 -50)" style="--c:#a2531f"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <circle class="dot" cx="216.0" cy="469.9" r="3"/>
+      <circle class="dot" cx="203.0" cy="473.9" r="3"/>
+      <circle class="dot" cx="201.0" cy="455.9" r="3"/>
+      <circle class="dot" cx="213.0" cy="452.9" r="3"/>
+      <circle class="dot" cx="201.0" cy="487.9" r="3"/>
+      <g transform="translate(267.1 420.4) scale(-0.580 -0.580) translate(-50 -50)" style="--c:#a2531f"><path class="bg" d="M0 30L30 0H100V70L70 100H0z"/><path class="face" d="M70 30L100 0V70L70 100z"/><path class="face top" d="M0 30L30 0H100L70 30z"/><path class="edge" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/><path class="ax" d="M0 100H82"/><path class="ax" d="M0 100V18"/><path class="ax" d="M0 100L34 66"/></g>
+      <use class="ppl" href="#person" x="279.7" y="413.7" width="13" height="18"/>
+      <use class="ppl" href="#person" x="260.6" y="413.7" width="13" height="18"/>
+      <use class="ppl" href="#person" x="258.2" y="394.0" width="13" height="18"/>
+      <rect x="9" y="570" width="92" height="36" rx="18" fill="#a2531f"/><text class="ag" x="55" y="594">בינה ד׳</text>
+      <g transform="translate(354 274) scale(.92)"><path class="ghost" d="M0 30H70V100H0zM0 30L30 0H100L70 30M100 0V70L70 100"/></g>
+      <rect class="quiet" x="358" y="345" width="17" height="17"/>
+      <text class="x" x="395" y="345">X</text>
+      <rect class="lb" x="314" y="25" width="172" height="21"/><text class="b" x="400" y="40">שלב א׳: הידע המאומן</text>
+      <rect class="lb" x="326" y="98" width="147" height="21"/><text class="b" x="400" y="113">שלב ב׳: האינטרנט</text>
+      <rect class="lb" x="322" y="168" width="155" height="21"/><text class="b" x="400" y="183">שלב ג׳: מאגר הרשת</text>
+      <rect class="lb" x="372" y="595" width="57" height="21"/><text class="t" x="400" y="610">צירים</text>
+      <rect class="lb" x="372" y="522" width="57" height="21"/><text class="t" x="400" y="537">ראיות</text>
+      <rect class="lb" x="372" y="452" width="57" height="21"/><text class="t" x="400" y="467">אנשים</text>
+      <rect class="lb" x="355" y="380" width="90" height="21"/><text class="gt" x="400" y="395">הפער נשאר</text>
+    </svg>
+    </div>
+    <figcaption><b>מודל ההתקרבות מארבעה כיוונים.</b> כל בינה מתקרבת לבדה ורואה את הקובייה מזווית אחרת. בכל טבעת היא קרובה יותר, והייצוג משתנה: צירים, ראיות, אנשים. הריבוע המקווקו בתוך X הוא האזור השקט ("לא חשבתי על זה"), שצפוי להישאר חשוך ברובו. החצים נעצרים לפני X: הפער נשאר. ארבע בינות להמחשה; ללא קנה מידה.</figcaption>
+  </figure>
+
+  <details>
+    <summary>הבהרה: מה היתרון בגישה "המתקרבת"?</summary>
+    <p>אפשר היה לפתוח את האינטרנט כבר בשאלה הראשונה, וגם כך להתקרב לנושא. מדוע בכל זאת להתחיל במודל המאומן לבדו? זמן ועלות הם רק חלק מהתשובה. העיקר הוא <b>צורת הייצוג של הידע הקיים בנושא</b>.</p>
+    <p>בידע המאומן המקורות כבר אינם עומדים זה לצד זה. מחקר, חוק, הלכה, עיתונות ושיחה נמזגו לתמצית אחת, שבה הדבר הבולט הוא היחסים: מה קרוב למה, מה עומד מול מה, ועל מה נחלקים. ייצוג כזה מתאים לקביעת צירים. באחזור מהאינטרנט מתקבלים קטעים נפרדים, לכל אחד מסגרת משלו, והתשובה נוטה להיבנות סביב מה שאותר ראשון. ייצוג כזה מתאים להנחת ראיות על צירים שכבר קיימים.</p>
+    <p>זו הנחה של השיטה, וטעונה בדיקה: לשאול את אותה שאלה גם עם אינטרנט מההתחלה, ולהשוות את הצירים. ועוד סייג: את הייצוג שבתוך המודל איננו רואים, אלא רק את מה שהוא מנסח ממנו, והניסוח מושפע גם מצורת השאלה.</p>
+    <p>יתרונות נוספים של הסדר כולו:</p>
+    <ul>
+      <li><b>יודעים מה לחפש.</b> אמירות עקיפות אינן משתמשות במילות השאלה, ולכן חיפוש ישיר עלול להחמיץ אותן. הצירים והמקרים שעליהם הם כלי החיפוש, ברשת ובמאגר.</li>
+      <li><b>רואים מה כל צעד הוסיף.</b> כשהמקורות נכנסים בזה אחר זה, ההפרש ביניהם הוא ממצא. כשהם מתערבבים, אי אפשר לדעת מה בא מהיכן.</li>
+      <li><b>הסדר אינו הפיך.</b> מהכללי אפשר לעבור לפרטי, אבל מי שכבר קרא את התגובות יתקשה לקבוע צירים כאילו לא קרא.</li>
+      <li><b>לאנשים יש המילה האחרונה.</b> אמירה שאין לה מקום על הצירים מתקנת אותם, ולא להפך.</li>
+      <li><b>הזול קודם ליקר.</b> המבט הראשון מהיר, והוא מכוון את העבודה הארוכה.</li>
+    </ul>
+    <p><b>המחיר.</b> העין מגיעה למאגר כשהיא כבר מכוונת, ועלולה למצוא רק מה שחיפשה. לכן ייקרא גם מדגם בלי המפה, והתוצאה תושווה לחיפוש הישיר. נוסף על כך, המבטים אינם מאותו זמן: הידע המאומן נצבר שנים, והמאגר הוא מחודש אחד. ליד כל ממצא יש לרשום גם את זמנו. ולבסוף, אני עצמי כבר ראיתי חלק מממצאי המאגר, כפי שמצוין למטה.</p>
+  </details>
+
+  <details>
+    <summary>הבהרה: מה ההבדל בין שאלה לבינה בלי RAG ובין שאלה עם RAG?</summary>
+    <p><b>אימון</b> הוא התהליך שבו המודל נבנה. הוא עובר על כמויות גדולות של טקסט, ובעקבותיהן נקבעים מיליארדי ערכים פנימיים (פרמטרים). לאחר מכן הוא מכוונן, גם בעזרת משוב של בני אדם. בסוף התהליך הידע קפוא בתאריך מסוים. המודל אינו מחזיק ספרייה שאפשר לפתוח בה מסמך, אלא תמצית של מה שלמד, ולכן בדרך כלל אינו יכול לומר מאיפה הוא יודע דבר מה.</p>
+    <p><b>RAG</b> (Retrieval-Augmented Generation, יצירה נתמכת אחזור) אינו אימון נוסף. בזמן השאלה המערכת מאתרת טקסטים, מצרפת אותם לשאלה, והמודל מנסח תשובה לפי שניהם. הפרמטרים אינם משתנים. חיפוש באינטרנט הוא צורה אחת של אחזור, ובה משתמש שלב ב׳. אחזור יכול להיעשות גם ממאגר פרטי.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th></th><th>בלי RAG (שלב א׳)</th><th>עם RAG באינטרנט (שלב ב׳)</th></tr></thead>
+      <tbody>
+        <tr><th>מאיפה התשובה</th><td>הידע המאומן ונוסח השאלה</td><td>הידע המאומן, נוסח השאלה והטקסטים שאותרו</td></tr>
+        <tr><th>צורת הידע</th><td>תמצית אחת שבה מקורות רבים כבר נמזגו</td><td>גם קטעים נפרדים, כל אחד ממקורו</td></tr>
+        <tr><th>עדכניות</th><td>עד מועד סיום האימון</td><td>עד מועד החיפוש, לפי מה שנמצא</td></tr>
+        <tr><th>מקורות</th><td>אין מקור שאפשר לבדוק; "אני זוכר ממצא" הוא הערכה של המודל</td><td>אפשר להפנות למקור ולבדוק אותו, ויש לבדוק: גם ציטוט של מקור עלול להיות שגוי</td></tr>
+        <tr><th>מה מטה</th><td>הרכב חומר האימון והכוונון, שאינם ידועים לנו</td><td>כל אלה, וגם ניסוח החיפוש, דירוג התוצאות ומה שזמין ברשת</td></tr>
+        <tr><th>חזרה על ההרצה</th><td>התשובות משתנות, אך המקור קבוע כל עוד גרסת המודל קבועה</td><td>גם הרשת ותוצאות החיפוש משתנות</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>למה זה חשוב לשיטה.</b> אפשר לשאול מודל בלי RAG, אך אי אפשר להשתמש ב־RAG בלי הידע המאומן: הוא משפיע על מה לחפש, מה לבחור ואיך לפרש. לכן שלב א׳ נעשה לבדו ולפני שלב ב׳, כנקודת ייחוס. ההפרש בין השלבים מלמד מה האחזור הוסיף או שינה, אך אינו "אינטרנט נקי". בנוסף, בקשה "אל תחפש" בתוך השאלה אינה מכבה את החיפוש. צריך לכבות אותו בהגדרות, או לפחות לתעד אם הופעל.</p>
+  </details>
+
+  <h2>עוזרי המחקר והחוקר</h2>
+  <p>כל בינה היא עבורי עוזרת מחקר: היא מקבלת הנחיה, עובדת לבדה, ועבודתה נתונה לביקורת. ריבוי העוזרות נועד להרחיב את המבט. אין כאן הצבעה, משום שבינות למדו מחומר חופף ועלולות לטעות יחד. ממצא שרק אחת ראתה נשמר, גם אם האחרות לא ראו אותו. ההכרעה היא של החוקר.</p>
+
+  <h2>לדוגמה</h2>
+  <p>מי שמגיב לידיעה על חייל שנפל וכותב "הוא יהודי לכל דבר" לא נשאל מיהו יהודי, ובכל זאת השיב. (הדוגמה מומצאת, להמחשה בלבד.) תגובה כזאת לא תימצא בחיפוש המילים "מיהו יהודי". כדי לחפש אותה צריך לדעת אילו מקרים מעוררים את השאלה: חייל, חתן, גר, נכד. את זה נותנים שני השלבים הראשונים. כדי לא למצוא רק מה שחיפשנו, אני מתכוון לקרוא גם מדגם תגובות בלי המפה.</p>
+
+  <div class="cols">
+    <div>
+      <h2>מה השיטה מבקשת לתת</h2>
+      <ul>
+        <li>אילו סוגי דעות קיימים, ואיך הם מצטרפים ומתנגשים.</li>
+        <li>דעות שאיש לא חשב לשאול עליהן.</li>
+        <li>תיעוד של מה כל מבט הוסיף.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>מה היא אינה נותנת</h2>
+      <ul>
+        <li>אחוזים או ייצוגיות. היא אינה תחליף לסקר.</li>
+        <li>הסבר סיבתי: למה חושבים כך.</li>
+        <li>גישה טובה למי ששותק.</li>
+        <li>תחליף להכשרה של חוקרים צעירים. זה חיסרון שיש לתת עליו את הדעת.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>איפה זה עומד היום</h2>
+  <p><b>שלב א׳</b> נאסף ב־24–25 בנובמבר 2026 מחמש בינות: OpenAI, Claude, Google, Grok ו־Meta. התשובות דומות בשלד ושונות בפרטים, וכמעט כולן מתעלמות ממי שלא חשב על השאלה. <b>שלב ב׳</b> טרם החל. <b>שלב ג׳:</b> המאגר כולל כמיליון תגובות מחודש אחד לקראת בחירות 2026. באיתור ראשוני מצאתי בו כמה מאות התייחסויות לשאלה, ואת ממצאיו אני מכיר לפני שני השלבים הראשונים. הן ייבחנו רק בשלב ג׳.</p>
+  <p><b>מה השתבש, ומה נלמד:</b> תנאי ההרצה בשלב א׳ לא היו אחידים. Claude ו־Google קראו מסמכי פרויקט לפני שענו; אצל OpenAI לא תועד שם המודל; ואת הקבצים של Grok ו־Meta טרם השוויתי לתשובה המקורית בשיחה. הקידוד של שלוש התשובות הראשונות נעשה בידי מקודד אחד ולא בעיוורון, ובדיקה חוזרת, של אחת הבינות המשיבות, מצאה בו פערים.</p>
+
+  <div class="ask">
+    <p><b>מה אני מבקש מהקוראים</b></p>
+    <ol>
+      <li>ספרו לי במילים שלכם: מה אני עושה כאן?</li>
+      <li>מה מזה מוכר לכם משיטות קיימות, ומה לא?</li>
+      <li>מה חסר כדי שמישהו אחר יוכל להפעיל את זה בלעדיי?</li>
+    </ol>
+  </div>
+
+  <footer>בפיתוח הרעיון ובניסוח העמוד נעזרתי בבינות מלאכותיות, בהן Codex ו־Claude. חלק מהניסוחים, ובהם ההסבר לסדר השלבים, שתי ההבהרות, האיור והדוגמה, הוצעו בידי Claude. ההכרעות והאחריות שלי. העמוד אינו טוען לראשוניות; סקירת ספרות מתודולוגית טרם נעשתה.
+    <p class="rights"><b>© 2026 <span class="todo">Amnon Sussman</span>. כל הזכויות שמורות.</b> הטיוטה נמסרת לעיון ולהערות. אין להעתיק, להפיץ או לפרסם אותה, כולה או חלקה, בלי רשות בכתב. המסתמך על השיטה או על רעיונותיה מתבקש לייחס אותם להוגה.</p>
+    <p class="rights"><b>לציטוט:</b> <span class="todo">Sussman, A.</span> (2026). <i>שיטת מחקר מבוססת AI ומאגרי מידע מרשתות חברתיות</i>. טיוטה לדיון, גרסה 0.1, 25 בנובמבר 2026.</p>
+  </footer>
+</main>
+<script>
+  // בהדפסה ההבהרות נפתחות, ואחריה חוזרות למצבן
+  const boxes = [...document.querySelectorAll('details')]; let before = [];
+  addEventListener('beforeprint', () => { before = boxes.map(b => b.open); boxes.forEach(b => b.open = true); });
+  addEventListener('afterprint', () => boxes.forEach((b, i) => b.open = before[i]));
+</script>
+</body>
+</html>
